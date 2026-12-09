@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>في ذكراه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ✏️ بيانات المرحوم في ملف js/config.js -->
+<script src="js/config.js"></script>
+
+<div class="gate" id="gate">
+  <div>
+    <p class="basmala">بسم الله الرحمن الرحيم</p>
+    <p>تُتلى سورة البقرة على روحه</p>
+    <button id="enterBtn" class="btn" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+      ادخل واستمع للقرآن
+    </button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="who"><span class="mini" id="miniPic"></span><b id="topName"></b></div>
+    <nav class="tabs" aria-label="أقسام الموقع">
+      <a href="#home" data-v="home">الرئيسية</a>
+      <a href="#duas" data-v="duas">الأدعية</a>
+      <a href="#mushaf" data-v="mushaf">المصحف</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ الرئيسية ============ -->
+<main id="v-home" class="view wrap">
+  <div class="hero">
+    <div class="portrait" id="portrait"></div>
+    <div class="pre" id="pre"></div>
+    <h1 id="name"></h1>
+    <div class="dates"><span>وُلد <b id="born"></b></span><span>توفي <b id="died"></b></span></div>
+    <p class="ayah">يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ﴿٢٧﴾ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً ﴿٢٨﴾ فَادْخُلِي فِي عِبَادِي ﴿٢٩﴾ وَادْخُلِي جَنَّتِي ﴿٣٠﴾<small>سورة الفجر</small></p>
+    <div class="doors">
+      <a class="door" href="#duas"><div class="k">الأدعية</div><p id="doorDuas"></p></a>
+      <a class="door" href="#mushaf"><div class="k">المصحف الشريف</div><p>اقرأ أي سورة من ١١٤ سورة، واجعل ختمتك له</p></a>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="sec-head"><h2>تسبيح</h2></div>
+    <div class="tasbeeh">
+      <div>
+        <p class="say" id="sayText">سبحان الله وبحمده، سبحان الله العظيم</p>
+        <p class="note" id="sayNote"></p>
+        <label for="sayPick" class="note">اختر الذكر:</label><br>
+        <select id="sayPick">
+          <option>سبحان الله وبحمده، سبحان الله العظيم</option>
+          <option>لا إله إلا الله وحده لا شريك له</option>
+          <option>أستغفر الله العظيم وأتوب إليه</option>
+          <option>اللهم صلِّ وسلم على نبينا محمد</option>
+          <option>لا حول ولا قوة إلا بالله</option>
+        </select>
+      </div>
+      <button class="counter" id="counter" type="button" aria-label="اضغط للتسبيح"><span><span id="count">٠</span><small>اضغط</small></span></button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h2>صدقة جارية</h2></div>
+    <p class="note" style="margin:-8px 0 20px">«إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له» — رواه مسلم</p>
+    <ul class="deeds">
+      <li><b>سقيا ماء</b>«أفضل الصدقة سقي الماء» — رواه أحمد</li>
+      <li><b>مصحف في مسجد</b>كل حرف يُقرأ فيه أجر جارٍ</li>
+      <li><b>إطعام مسكين</b>وجبة باسمه في يوم جمعة</li>
+      <li><b>ختمة جماعية</b>يقرأ كل فرد من الأهل جزءًا</li>
+      <li><b>كفالة يتيم</b>ولو بمبلغ صغير كل شهر</li>
+      <li><b>صلة رحمه</b>زيارة من كان يحب ويصل</li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ الأدعية ============ -->
+<main id="v-duas" class="view wrap" hidden>
+  <div class="page-head">
+    <h1>الأدعية</h1>
+    <p id="duasIntro"></p>
+  </div>
+  <div class="dua-tools">
+    <input class="search" id="duaSearch" type="search" placeholder="ابحث في الأدعية…" aria-label="ابحث في الأدعية">
+    <div class="cats" id="cats"></div>
+    <div class="progress-line"><span id="prayedTxt"></span><span class="track"><i id="prayedBar"></i></span></div>
+  </div>
+  <div id="duaList"></div>
+</main>
+
+<!-- ============ المصحف ============ -->
+<main id="v-mushaf" class="view wrap" hidden>
+  <div id="mIndex">
+    <div class="page-head">
+      <h1>المصحف الشريف</h1>
+      <p>القرآن الكريم كاملًا برواية حفص عن عاصم، بالرسم العثماني. اختر سورة لتقرأها.</p>
+    </div>
+    <div class="continue" id="continueBox" hidden>
+      <div><span>تابع القراءة</span><br><b id="continueName"></b></div>
+      <a class="btn solid" id="continueBtn" href="#">متابعة</a>
+    </div>
+    <input class="search" id="sSearch" type="search" placeholder="ابحث باسم السورة أو رقمها…" aria-label="ابحث عن سورة">
+    <div class="filters">
+      <button class="chip on" data-f="all" type="button">الكل ١١٤</button>
+      <button class="chip" data-f="م" type="button">مكية</button>
+      <button class="chip" data-f="د" type="button">مدنية</button>
+    </div>
+    <div class="surahs" id="surahGrid"></div>
+  </div>
+
+  <div id="mReader" hidden>
+    <div class="reader-bar">
+      <a class="round" href="#mushaf" aria-label="رجوع للفهرس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+      <select id="sSelect" aria-label="اختر السورة"></select>
+      <div class="sz" role="group" aria-label="حجم الخط">
+        <button id="zIn" type="button" aria-label="تكبير الخط">+</button>
+        <button id="zOut" type="button" aria-label="تصغير الخط">−</button>
+      </div>
+    </div>
+    <article class="mushaf" id="mushafPage"><div class="loading">جارٍ تحميل المصحف…</div></article>
+    <div class="reader-nav">
+      <a class="btn" id="prevS" href="#">السورة السابقة</a>
+      <a class="btn" id="nextS" href="#">السورة التالية</a>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="last">إنا لله وإنا إليه راجعون</div>
+  <div id="footNote"></div>
+</footer>
+
+<div class="player paused" id="player">
+  <div class="player-in">
+    <button class="round main" id="playBtn" type="button" aria-label="تشغيل">
+      <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>
+      <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <div class="info">
+      <div class="surah"><span id="surahName"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="reciter" id="reciterName"></div>
+      <div class="bar"><i id="progress"></i></div>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/quran-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
